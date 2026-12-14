@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wilgotność gleby – mapa cieplna</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__title">
+      <h1>Wilgotność gleby</h1>
+      <p>Punkt pomiarowy 53,171925° N, 17,744785° E</p>
+    </div>
+
+    <p id="status" class="status" role="status" aria-live="polite">Wczytywanie danych…</p>
+
+    <label class="btn btn--file" for="file-input">Wczytaj plik soil_moisture.csv</label>
+    <input id="file-input" class="visually-hidden" type="file" accept=".csv,text/csv,text/plain">
+  </header>
+
+  <main class="map-wrap">
+    <div id="map" aria-label="Mapa z punktem pomiarowym wilgotności gleby"></div>
+
+    <section class="legend" aria-labelledby="legend-title">
+      <h2 id="legend-title">Wilgotność gleby</h2>
+      <div id="legend-gradient" class="legend__gradient" aria-hidden="true"></div>
+      <div class="legend__range">
+        <span id="legend-min">—</span>
+        <span id="legend-max">—</span>
+      </div>
+      <ul id="legend-classes" class="legend__classes"></ul>
+    </section>
+
+    <div id="empty-state" class="empty-state" role="region" aria-labelledby="empty-title" hidden>
+      <h2 id="empty-title">Brak wczytanych danych</h2>
+      <p>Przeglądarka nie pozwala odczytać pliku z dysku automatycznie. Wybierz plik <strong>soil_moisture.csv</strong> lub przeciągnij go na tę stronę.</p>
+      <label class="btn btn--file" for="file-input">Wczytaj plik soil_moisture.csv</label>
+    </div>
+  </main>
+
+  <footer class="controls" aria-label="Sterowanie osią czasu">
+    <button id="play-btn" class="btn btn--icon" type="button" aria-label="Odtwórz animację" disabled>
+      <svg class="icon icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      <svg class="icon icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+    </button>
+
+    <div class="timeline">
+      <label class="visually-hidden" for="time-slider">Punkt pomiarowy</label>
+      <input id="time-slider" type="range" min="0" max="0" step="1" value="0" disabled>
+      <output id="datetime" for="time-slider">—</output>
+    </div>
+
+    <div id="year-filters" class="years" role="group" aria-label="Filtr według roku"></div>
+
+    <div class="selects">
+      <div id="depth-field" class="field" hidden>
+        <label for="depth-select">Głębokość</label>
+        <select id="depth-select"></select>
+      </div>
+      <div class="field">
+        <label for="speed-select">Szybkość</label>
+        <select id="speed-select" title="Liczba pomiarów pomijanych w jednym kroku animacji">
+          <option value="1">×1</option>
+          <option value="6">×6</option>
+          <option value="24" selected>×24</option>
+          <option value="168">×168</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="value-box" class="value" role="status" aria-live="off">
+      <span id="value-number" class="value__number">—</span>
+      <span class="value__caption">wilgotność</span>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
